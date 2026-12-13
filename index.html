@@ -122,7 +122,7 @@
           anchorId: heading.id || makeTimelineId(time.getAttribute("datetime"), cleanText(heading)),
           featureVisual: panel ? {
             journal: cleanText(panel.querySelector(".eyebrow")),
-            equation: cleanText(panel.querySelector(".news-feature-equation")),
+            equation: cleanText(panel.querySelector(".news-feature-equation-text") || panel.querySelector(".news-feature-equation")),
             note: cleanText(panel.querySelector("p:last-child"))
           } : null,
           image: null,
@@ -195,9 +195,11 @@
 
       const heading = make("h2");
       const titleLink = make("a", "", entry.title);
-      titleLink.href = entry.anchorId === "news-dgat2-title" && entry.directLink
-        ? entry.directLink
-        : articleUrl;
+      titleLink.href = entry.directLink || articleUrl;
+      if (/^https?:\/\//i.test(titleLink.href) && entry.directLink) {
+        titleLink.target = "_blank";
+        titleLink.rel = "noopener noreferrer";
+      }
       heading.appendChild(titleLink);
       body.appendChild(heading);
 
